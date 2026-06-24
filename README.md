@@ -29,27 +29,36 @@ Before using OpenKiro, ensure you have the following installed:
    source ~/.bashrc
    ```
 
-## 🚀 Usage
+## 🚀 Usage & Commands
 
-### 1. Login (First time only)
-Since Android browsers cannot always be opened automatically from a proot environment, use the **Device Flow** for a smooth login:
-```bash
-openkiro login --use-device-flow
-```
-- Copy the URL provided in the terminal.
-- Open it in your browser and enter the 8-character code.
-- Once you see "Success", return to Termux.
+### 🔑 Authentication
+| Command | Description |
+| :--- | :--- |
+| `openkiro login --use-device-flow` | Login via browser (recommended for Android). |
+| `openkiro logout` | Sign out and clear session tokens. |
 
-### 2. Start Chatting
-To launch the AI, run:
-```bash
-openkiro chat
-```
+### 💬 Chatting with AI
+| Command | Description |
+| :--- | :--- |
+| `openkiro chat` | Start a new AI session. |
+| `openkiro chat --legacy-ui` | Start chat using the stable legacy interface (use this if the TUI crashes). |
+| `openkiro chat --v3` | Try the next-generation V3 agent. |
+| `openkiro chat --effort <level>` | Set thinking effort: `low`, `medium`, `high`, `xhigh`, `max`. |
+| `openkiro chat --model <name>` | Specify a specific model to use. |
 
-**Pro Tip:** If you experience a TUI crash (Permission Denied/EACCES), use the stable legacy interface:
-```bash
-openkiro chat --legacy-ui
-```
+### ⚙️ Settings & Config
+| Command | Description |
+| :--- | :--- |
+| `openkiro settings list` | List all current settings. |
+| `openkiro settings open` | Open the settings file in your default editor. |
+
+### ⌨️ In-Chat Commands
+Once inside `openkiro chat`, you can use these commands:
+- `/help` $\rightarrow$ Show all available chat commands.
+- `/context add <file>` $\rightarrow$ Provide the AI with a specific file to read.
+- `/model <name>` $\rightarrow$ Switch the AI model mid-conversation.
+- `/usage` $\rightarrow$ Check your remaining credits.
+- `/quit` $\rightarrow$ Exit the chat session.
 
 ## ⚙️ Customization
 If your Ubuntu rootfs is in a different location, simply open `kiro-run.sh` in a text editor and update the `ROOTFS_PATH` variable.
