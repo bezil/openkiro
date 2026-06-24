@@ -13,9 +13,9 @@ Before using OpenKiro, ensure you have the following installed:
 
 ## 🛠️ Installation
 
-1. Move the `openkiro` folder to your Termux home directory:
+1. Clone the repository to your Termux home directory:
    ```bash
-   cp -r /sdcard/claude-cooker/openkiro ~/
+   git clone https://github.com/bezil/openkiro.git ~/openkiro
    cd ~/openkiro
    ```
 
